@@ -24,6 +24,8 @@ ScratchBit uses color detection to turn each pixel in a selected area into a hex
 ScratchBit enables you to turn images, pen drawings, and anything else visual in a Scratch project into a save code.
 ### 🔄 Compatibility with other projects
 Save codes can be loaded into any other project with the module, meaning you can save a drawing in one project and load it into a completely different project!
+### ↕️ Scale and adjust images upon loading (NEW!)
+Images can be scaled and moved around when loaded, allowing you to customize where the image appears on the stage.
 ### 🔡 Scratch-optimized and web-optimized codes
 ScratchBit can generate two types of codes: a compressed code optimized for Scratch, and an uncompressed code that is compatible with most online HEX-to-PNG converters. (Web-optimized codes can get extremely long, depending on how large the frame is.) Learn more about the two types of codes [here](https://github.com/leotimechannelorg/ScratchBit#what-is-the-difference-between-a-scratch-friendly-code-and-a-website-friendly-code).
 
@@ -35,9 +37,10 @@ Remix this [starter project](https://scratch.mit.edu/projects/1317379249/) with 
 
 ### Adding to an existing project
 1. Open [this project](https://scratch.mit.edu/projects/1263641594/) and click `See Inside`.
-2. Open the "Backpack" window at the bottom of the screen, then drag the 7 sprites that start with "ScratchBit" into the backpack window.\
-  <img width="657" height="146" alt="Screenshot 2026-05-08 at 15 17 31" src="https://github.com/user-attachments/assets/6dbb9cf0-05cb-4e2f-a208-cc9f5519f47f" /> <br>
-3. In your project, drag these 7 sprites out of the backpack.
+2. Open the "Backpack" window at the bottom of the screen, then drag the 9 sprites that start with "ScratchBit" into the backpack window.\
+  <img width="661" height="151" alt="ScratchBit v1 1 Demonstration Image" src="https://github.com/user-attachments/assets/97c5a517-52fc-4aad-8f28-53caf23d9efe" />
+ <br>
+3. In your project, drag these 9 sprites out of the backpack.
    
    <img width="647" height="260" alt="Screenshot 2026-05-08 at 15 23 05" src="https://github.com/user-attachments/assets/f2a15186-baf8-4db4-93a4-cf2164b3d874" /> <br>
 
@@ -86,7 +89,7 @@ Every so often, ScratchBit will receive an update or hotfix. While these normall
 ### Saving a code
 To save a code, start by clicking the `Save Code` button. This opens a menu where you can select the type of code you want to save (learn about the different types of codes here). Once selected, the project will generate a save code, which can take up to 5 minutes, depending on the size and complexity of the image. Once the save code has been generated, you can copy it to your clipboard. **WARNING: Sometimes Scratch lists can be a bit weird when copying text, so we recommend cross-referencing the length of your code with an online character counter after saving it.**
 ### Loading a code
-To load a code, start by clicking the `Load Code` button. This opens a text box where you can paste your code. Once the code is pasted, the image should generate in the next few seconds.
+To load a code, start by clicking the `Load Code` button. This opens a text box where you can paste your code. Once the code is pasted, a menu should open up that lets you adjust the position and size of the image. Once you are done positioning the image, click the checkmark button to load the image.
 ### Exiting a menu
 Use the `←` button to return to the previous menu. Continue clicking the `←` button to close the ScratchBit UI.
 ### Erasing loaded images
@@ -100,9 +103,9 @@ Since images contain a lot of data, the codes must be long to accommodate all th
 #### What can I use this for?
 ScratchBit can be used to save images, pen drawings, and anything else visual in your project as a save code. But the best part is that save codes can be loaded into ANY project with the module, not just your project.
 #### How does it work?
-ScratchBit works by using color detection to encode each pixel in an image into a HEX color value, when are then compiled and compressed into a save code. The loader uses the pen extension to render images.
-#### What is the difference between a "scratch-friendly" code and a "website-friendly" code?
-Put simply, the Scratch-friendly code is meant for use on Scratch, while the website-friendly code is meant to be used in online HEX-to-PNG converters. The Scratch code uses RLE (Run-Length Encoding) to compress the code so it can be easily shared; however, this format is not accepted by HEX-to-PNG converters, which is why the uncompressed website-friendly code is available. ***Only the Scratch-friendly code can be loaded into projects.**
+ScratchBit works by using color detection to encode each pixel in an image into a HEX color value, which is then compiled and compressed into a save code. The loader uses the pen extension to render images.
+#### What is the difference between a "scratch code" and a "downloadable code"?
+Put simply, the "Scratch code" is meant for use on Scratch, while the "downloadable code" is meant to be used in online HEX-to-PNG converters. The Scratch code uses RLE (Run-Length Encoding) to compress the code so it can be easily shared; however, this format is not accepted by HEX-to-PNG converters, which is why the uncompressed website-friendly code is available. ***Only the Scratch-friendly code can be loaded into projects.**
 #### Is ScratchBit an extension?
 No, ScratchBit is not an extension. It is a collection of sprites that works as a module.
 #### Can I save a picture of myself?
@@ -123,6 +126,8 @@ Yes, old save codes will likely still work with new versions of ScratchBit, unle
 While users might encounter lag or freezes during the saving process, it usually resolves itself after the saving process is complete, and has no effect when the module isn't being used.
 #### Do I have to be a good coder or an advanced user to add this to my project?
 Not at all. ScratchBit is extremely easy to install (taking less than 5 minutes) and straightforward to use.
+#### What does the menu that opens after pasting a code do?
+The menu that pops up immediately after pasting a code lets you adjust the size and x/y position of the image before loading it. The red lines display where the image will load based on its pixel size, although they do not take into account the contents of the image.
 
 ## ⚠️ Common Issues/Troubleshooting
 ### Common issues for users
@@ -148,7 +153,7 @@ Not at all. ScratchBit is extremely easy to install (taking less than 5 minutes)
 #### I don't see an image after loading a code (developer-side)
 This can be caused by a couple of issues. Some common ones are:
 - You have a sprite blocking the drawing. Since the loading script uses the pen extension, sprites can cover up the image.
-- The `opacity` parameter is set to 0, or you are using a code where opacity is set to 0.
+- The `opacity` parameter is set to 0, or you are using a save code where opacity is set to 0.
 - `frame_x_offset` or `frame_y_offset` is set such that the image is drawn off-screen
 #### The UI isn't opening
 - Check to make sure you have an action that is calling the `ScratchBit: start` broadcast
