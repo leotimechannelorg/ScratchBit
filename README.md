@@ -37,12 +37,12 @@ Remix this [starter project](https://scratch.mit.edu/projects/1317379249/) with 
 
 ### Adding to an existing project
 1. Open [this project](https://scratch.mit.edu/projects/1263641594/) and click `See Inside`.
-2. Open the "Backpack" window at the bottom of the screen, then drag the 9 sprites that start with "ScratchBit" into the backpack window.\
+2. Open the "Backpack" window at the bottom of the screen, then drag the 9 sprites that start with "ScratchBit" into the backpack window.
   <img width="661" height="151" alt="ScratchBit v1 1 Demonstration Image" src="https://github.com/user-attachments/assets/97c5a517-52fc-4aad-8f28-53caf23d9efe" />
  <br>
 3. In your project, drag these 9 sprites out of the backpack.
    
-   <img width="647" height="260" alt="Screenshot 2026-05-08 at 15 23 05" src="https://github.com/user-attachments/assets/f2a15186-baf8-4db4-93a4-cf2164b3d874" /> <br>
+   <img width="648" height="257" alt="ScratchBit v1 1 Demonstration Image 2" src="https://github.com/user-attachments/assets/f46d418f-89db-49cb-aa23-3ca00fe7b128" /> <br>
 
 Finally, you will need to assign this script to an action, such as a key pressed or button clicked. This opens the ScratchBit UI.
 
